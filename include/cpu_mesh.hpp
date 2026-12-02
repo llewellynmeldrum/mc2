@@ -4,9 +4,9 @@
 #endif // __cplusplus
 
 #include "quad_vertices.hpp"
-#include "primitive_types.hpp"
-#include "vertex.hpp"
-#include "vertex_raw_data.hpp"
+#include "types/primitives.hpp"
+#include "vk/vk_vertex.hpp"
+#include "vk/vk_vertex_raw_data.hpp"
 
 template<typename tVertexType, typename tIndexType>
 struct CpuMesh{

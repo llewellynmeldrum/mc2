@@ -1,5 +1,5 @@
-#include "platform.hpp"
-#include "stable_type_name.hpp"
+#include "platform/platform.hpp"
+#include "meta/stable_type_name.hpp"
 Platform::Platform(
     glm::vec2 desiredLogicalSize,
     std::string_view window_name

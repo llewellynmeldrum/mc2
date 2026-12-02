@@ -1,10 +1,12 @@
 #pragma once 
 
-#include "util/cppslop.hpp"
-
 #include <imgui.h>
+
+#include "core/macros.hpp"
+
 FORWARD_DECLARE_STRUCT(Engine)
 FORWARD_DECLARE_STRUCT(SDL_Window)
+
 struct Gui{
     Gui(SDL_Window* window);
     ~Gui();

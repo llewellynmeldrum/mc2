@@ -19,6 +19,8 @@ file( GLOB_RECURSE APP_SRC CONFIGURE_DEPENDS
 add_executable(${APP_NAME} 
     "${APP_SRC}"
 )
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS OFF) # idek
 target_include_directories(${APP_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
@@ -42,15 +44,17 @@ PROPERTIES COMPILE_DEFINITIONS "PERMIT_ENGINE_HPP_INCLUDE=1")
 
 target_compile_options(${APP_NAME} PRIVATE
     -Wall
-    -Wswitch                # Force errors like 'enum value x not evaluated in switch statement'
+#    -Wswitch                # Force errors like 'enum value x not evaluated in switch statement'
     -Wimplicit-fallthrough  # Why is this not part of -Wall
-    -Wno-unused             # I cant stand this shit spamming my screen
-    -Wunused-result         # These ones are okay though
-#    -Wfatal-errors         # Gets annoying with clangd (i could disable it in .clangd but im lazy)
+    -Wunused             # I cant stand this shit spamming my screen
+
+
     -fdiagnostics-color=always
-    -ffile-prefix-map=${CMAKE_SOURCE_DIR}=. # gives stack traces a relative path to cwd
-    -freflection
-    -Winvalid-pch
+    -ffile-prefix-map="${CMAKE_SOURCE_DIR}=."         # gives __FILE__ relative paths
+    -Wno-error=unused-variable
+
+    -freflection            # This is a c++26 build
+    -Winvalid-pch           # else pch errors just show up in random files
 )
 
 OPTION(_TIME_REPORT "Print -ftime-report for each TU" OFF)
@@ -155,6 +159,7 @@ FetchContent_Declare(reflect_cpp SOURCE_DIR
     "${CMAKE_SOURCE_DIR}/external/reflect-cpp"
 )
 FetchContent_MakeAvailable(reflect_cpp)
+set_target_properties(reflectcpp PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
 target_link_libraries("${APP_NAME}" PRIVATE
     reflectcpp::reflectcpp
 )

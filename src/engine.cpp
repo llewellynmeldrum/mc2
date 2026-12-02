@@ -9,13 +9,13 @@
 #include "engine/engine_gui.hpp"
 #include "input/input_events.hpp"
 
-#include "color_utils.hpp"
+#include "core/color_utils.hpp"
 #include "input/input_actions.hpp"
 #include "util/timer.hpp"
 #include "auto_format.hpp"
-#include "stable_type_name.hpp"
+#include "meta/stable_type_name.hpp"
 
-#include "format_specs.hpp"
+#include "glm_format_specs.hpp"
 #include "input/input_binds.hpp"
 
 void apply_actions_to_engine(std::span<Action const> actions, Engine& engine, f64 dt_s){

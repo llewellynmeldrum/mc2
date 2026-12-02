@@ -1,5 +1,5 @@
-#include "concept_helpers.hpp"
-#include "renderer_concepts.hpp"
+#include "util/concepts.hpp"
+#include "vk/vk_concepts.hpp"
 #include "vulkan/vulkan.hpp"
 #include <vulkan/vulkan_raii.hpp>
 

@@ -2,9 +2,9 @@
 #ifndef __cplusplus
 	#error "This header is intended for c++ only."
 #endif // __cplusplus
-#include "glm/glm.hpp"
-#include "glm/gtc/type_ptr.hpp"
-#include "primitive_types.hpp"
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include "types/primitives.hpp"
 
 struct vec2xz{
     vec2xz()

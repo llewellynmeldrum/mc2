@@ -1,6 +1,6 @@
-#include "camera.hpp"
-#include "stable_type_name.hpp"
-#include "common.hpp"
+#include "camera/camera.hpp"
+#include "meta/stable_type_name.hpp"
+#include "meta/meta_common.hpp"
 #include "util/cppslop.hpp"
 
 Camera::Camera(){

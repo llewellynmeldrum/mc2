@@ -1,8 +1,8 @@
-#include "renderer2d.hpp"
+#include "r2d/r2d.hpp"
 #include "cpu_mesh.hpp"
 
 #include "file_io.hpp"
-#include "format_specs.hpp"
+#include "glm_format_specs.hpp"
 #include "shared/cpp_slang_shared.hpp"
 #include "stb_truetype.hpp"
 #include "stb_image_write.hpp"
@@ -11,7 +11,6 @@
 
 auto Renderer2D::init(
 ) -> void {
-
 }
 
 auto Renderer2D::clear() -> void {

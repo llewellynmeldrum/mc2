@@ -1,8 +1,8 @@
 #include <cpptrace/utils.hpp>
 #include <libassert/platform.hpp>
 #include <unistd.h>
-#include "debug.hpp"
-#include "style.hpp"
+#include "core/debug.hpp"
+#include "util/style.hpp"
 #include "toml11/fwd/color_fwd.hpp"
 namespace dbg{
 [[nodiscard]]auto trace_formatter(bool enable_snippets = false) -> cpptrace::formatter const&;

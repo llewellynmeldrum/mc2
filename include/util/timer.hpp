@@ -2,9 +2,10 @@
 #ifndef __cplusplus
 	#error "This header is intended for c++ only."
 #endif // __cplusplus
-#include "primitive_types.hpp"
-#include "assert_shorthands.hpp"
 #include <chrono>
+#include <cassert>
+
+#include "types/primitives.hpp"
 namespace timer{
     using impl_clock = std::chrono::steady_clock;
     using duration = impl_clock::duration;
@@ -30,7 +31,7 @@ namespace timer{
     inline time_point prog_epoch_time;
     inline bool has_set_epoch{false};
     inline void set_program_epoch(){
-        ASSERT(!has_set_epoch);
+        assert(!has_set_epoch);
         has_set_epoch = true;
         prog_epoch_time = timer::now();
     }

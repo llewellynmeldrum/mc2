@@ -6,11 +6,11 @@
 #include <ranges>
 #include <format>
 
-#include "meta_shorthand.hpp"
-#include "common.hpp"
-#include "meta_helpers.hpp"
+#include "meta/meta_shorthand.hpp"
+#include "meta/meta_common.hpp"
+#include "meta/meta_helpers.hpp"
 #include "annotation_helpers.hpp"
-#include "static_styling.hpp"
+#include "meta/static_styling.hpp"
 //#include "enum_to_string.hpp"
 
 #if !CLANGD_PARSE

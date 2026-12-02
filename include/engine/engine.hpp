@@ -5,17 +5,17 @@
 #endif // __cplusplus
 #include <thread>
 
-#include "platform.hpp"
-#include "r3d.hpp"
+#include "platform/platform.hpp"
+#include "r3d/r3d.hpp"
+#include "r2d/r2d.hpp"
 #include "input/input.hpp"
-#include "world.hpp"
-#include "camera.hpp"
-#include "profiler.hpp"
+#include "world/world.hpp"
+#include "camera/camera.hpp"
+#include "engine/engine_profiler.hpp"
 #include "input/input_actions.hpp"
 #include "input/input_binds.hpp"
 
-#include "transformations.hpp"
-#include "mesh_id.hpp"
+#include "core/transformations.hpp"
 #include "ui/ui.hpp"
 #include "input/input_binds.hpp"
 

@@ -1,10 +1,10 @@
 #pragma once
-#include "vma_raii.hpp"
+#include "vk/vma_raii.hpp"
 #ifndef __cplusplus
 	#error "This header is intended for c++ only."
 #endif // __cplusplus
-#include "vk_managed_buffers.hpp"
-#include "vk_types.hpp"
+#include "vk/vk_managed_buffers.hpp"
+#include "vk/vk_types.hpp"
 
 struct DepthAttachment{
     AllocatedImage img{nullptr};

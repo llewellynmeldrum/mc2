@@ -1,7 +1,7 @@
 #pragma once 
 
 #ifdef __cplusplus
-#include "primitive_types.hpp"
+#include "types/primitives.hpp"
 #else
 #include "shaders/primitive_types.slangh"
 #endif

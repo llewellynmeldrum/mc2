@@ -4,10 +4,8 @@
 
 #include "engine/engine.hpp"
 #include "globals.hpp"
-#include "renderer2d.hpp"
-#include "font_atlas.hpp"
-#include "util/logger.hpp"
-#include "debug.hpp"
+#include "core/logger.hpp"
+#include "core/debug.hpp"
 
 auto read_cli_args(int argc, char** argv) -> cxxopts::ParseResult;
 

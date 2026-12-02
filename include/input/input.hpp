@@ -8,12 +8,12 @@
 #include <glm/vec2.hpp>
 
 #include "input/input_keycodes.hpp"
-#include "util/logger.hpp"
-#include "concept_helpers.hpp"
-#include "enum_map.hpp"
-#include "transformations.hpp"
+#include "core/logger.hpp"
+#include "util/concepts.hpp"
+#include "types/enum_map.hpp"
+#include "core/transformations.hpp"
 
-#include "enum_map.hpp"
+#include "types/enum_map.hpp"
 
 
 // Input pipeline:

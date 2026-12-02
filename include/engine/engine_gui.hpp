@@ -1,8 +1,8 @@
 #pragma once
 #include "ui/ui.hpp"
 #include "util/cppslop.hpp"
-#include "platform.hpp"
-#include "r3d.hpp"
+#include "platform/platform.hpp"
+#include "r3d/r3d.hpp"
 namespace vk::raii{
     FORWARD_DECLARE_STRUCT(CommandBuffer);
 }

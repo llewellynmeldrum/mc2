@@ -1,8 +1,8 @@
 #include <imgui_impl_vulkan.h>
 #include "ui/ui.hpp"
-#include "platform.hpp"
+#include "platform/platform.hpp"
 #include "engine/engine_gui.hpp"
-#include "r3d.hpp"
+#include "r3d/r3d.hpp"
 
 auto init_gui(Gui& ui, Platform& platform, Renderer3D& r3d) -> void{
     using detail::debug::get_c_handle;

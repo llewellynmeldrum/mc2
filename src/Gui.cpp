@@ -3,9 +3,9 @@
 #include <imgui_impl_vulkan.h>
 
 #include "ui/ui.hpp"
-#include "util/logger.hpp"
-#include "stable_type_name.hpp"
-#include "vk_types.hpp"
+#include "core/logger.hpp"
+#include "meta/stable_type_name.hpp"
+#include "vk/vk_types.hpp"
 
 
 Gui::Gui(SDL_Window* window){

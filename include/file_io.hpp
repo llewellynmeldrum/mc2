@@ -5,9 +5,9 @@
 #include <fstream>
 #include <span>
 
-#include "util/logger.hpp"
-#include "primitive_types.hpp"
-#include "unix_helpers.hpp"
+#include "core/logger.hpp"
+#include "types/primitives.hpp"
+#include "util/unix_utils.hpp"
 
 static constexpr inline bool DBG_FILE_READS = false;
 

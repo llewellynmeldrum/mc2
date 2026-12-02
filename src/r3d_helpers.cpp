@@ -2,9 +2,9 @@
 #include <thread>
 #include "SDL3/SDL_video.h"
 #include "glm_to_vk.hpp"
-#include "r3d.hpp"
+#include "r3d/r3d.hpp"
 #include "vulkan/vulkan.hpp"
-#include "renderer_init.hpp"
+#include "r3d/r3d_init.hpp"
 void Renderer3D::update_window_extent(glm::vec2 glm_windowLogicalExtent){
     m_rendContext.windowLogicalExtent = glm_windowLogicalExtent; 
     m_rendContext.windowPixelExtent = logical_to_pixel(glm_windowLogicalExtent);

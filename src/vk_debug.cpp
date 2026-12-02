@@ -5,10 +5,10 @@
 #include <cpptrace/formatting.hpp>
 #include <libassert/platform.hpp>
 
-#include "vk_debug.hpp"
-#include "debug.hpp"
-#include "style.hpp"
-#include "primitive_types.hpp"
+#include "vk/vk_debug.hpp"
+#include "core/debug.hpp"
+#include "util/style.hpp"
+#include "types/primitives.hpp"
 
 namespace detail::debug{
 static std::string format_vk_error(vk::DebugUtilsMessengerCallbackDataEXT const* d){

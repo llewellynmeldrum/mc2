@@ -1,38 +1,33 @@
-#include <thread>
 #include <span>
+#include <thread>
+
 #include <vulkan/vulkan.hpp>
 #include <vulkan/vulkan_core.h>
 
 #include "SDL3/SDL_vulkan.h"
-#include "heightmap.hpp"
-#include "push_constants_traits.hpp"
-#include "push_constants.hpp"
+#include "meta/stable_type_name.hpp"
 #include "platform/sdl3_types.hpp"
-#include "glm_types.hpp"
-
-#include "stable_type_name.hpp"
-#include "stb_image.hpp"
-#include "format_specs.hpp"
-#include "file_io.hpp"
-#include "util/timer.hpp"
-#include "vertex.hpp"
-#include "r3d.hpp"
-#include "vk_image_data.hpp"
-#include "vertex_raw_data.hpp"
-
-
-#include "vk_debug.hpp"
-#include "vk_types.hpp"
-#include "vk_util.hpp"
-#include "vk_vertex_traits.hpp"
-#include "vk_managed_buffers.hpp"
-#include "renderer_init_helpers.hpp"
-#include "renderer_buffer_helpers.hpp"
-
-#include "renderer_init.hpp"
-#include "renderer_types.hpp"
-
+#include "r3d/r3d.hpp"
+#include "r3d/r3d_buffer_helpers.hpp"
+#include "r3d/r3d_init.hpp"
+#include "r3d/r3d_init_helpers.hpp"
+#include "r3d/r3d_types.hpp"
 #include "util/cppslop.hpp"
+#include "util/timer.hpp"
+#include "vk/vk_debug.hpp"
+#include "vk/vk_image_data.hpp"
+#include "vk/vk_managed_buffers.hpp"
+#include "vk/vk_push_constants.hpp"
+#include "vk/vk_push_constants_traits.hpp"
+#include "vk/vk_types.hpp"
+#include "vk/vk_util.hpp"
+#include "vk/vk_vertex.hpp"
+#include "vk/vk_vertex_raw_data.hpp"
+#include "vk/vk_vertex_traits.hpp"
+#include "file_io.hpp"
+#include "glm_format_specs.hpp"
+#include "glm_types.hpp"
+#include "stb_image.hpp"
 
 Renderer3D::Renderer3D(SDL_Window* window, glm::vec2 window_extent, f32 pixel_density)
     : m_rendContext(
@@ -75,14 +70,12 @@ void Renderer3D::init_vulkan() {
     }
 
     {
-        m_allocator = detail::make_vma_allocator(m_gpuContext.physicalDevice, m_gpuContext.device, m_gpuContext.instance);
+        m_gpuContext.m_allocator = detail::make_vma_allocator(m_gpuContext.physicalDevice, m_gpuContext.device, m_gpuContext.instance);
         LOG_DBG("Marker for line 73.");
     }
-    ASSERT(m_allocator.m_raw_handle != nullptr);
+    ASSERT(m_gpuContext.m_allocator.m_raw_handle != nullptr);
 
-    LOG_DBG(":{}",cast<void*>(m_allocator.m_raw_handle));
-    // TODO: In the middle of fixing a bug with the RaiiVmaAllocator class
-    // After, I plan to continue making the split between the two types
+    LOG_DBG(":{}",cast<void*>(m_gpuContext.m_allocator.m_raw_handle));
 
     {
         auto swap_settings = SwapchainSettings{
@@ -104,13 +97,9 @@ void Renderer3D::init_vulkan() {
     }
 
     {
-        init_texture(); 
-    }
-
-    {
         m_depthImage = DepthAttachment::make(
             m_gpuContext.device,
-            m_allocator,
+            m_gpuContext.m_allocator,
             m_gpuContext.swapchain.extent
         );
     }
@@ -123,7 +112,6 @@ void Renderer3D::init_vulkan() {
             m_gpuContext.descriptorPool,
             m_gpuContext.descriptorSetLayout,
             m_rendContext.inflightFrames,
-            m_texture,
             k_syncFrameCount
         );
     }
@@ -138,20 +126,6 @@ void Renderer3D::init_vulkan() {
 
         init_fill_pipeline(main_shaders_module);
         init_line_pipeline(main_shaders_module);
-
-        //auto shaders2d_module = detail::helpers::make_shader_module(
-        //    m_gpuContext.device, 
-        //    "./shaders/bin/shaders2d.spv",
-        //    "shaders2d"
-        //);
-        //init_2d_pipeline(shaders2d_module);
-
-        auto voxel_dda_module = detail::helpers::make_shader_module(
-            m_gpuContext.device, 
-            "./shaders/bin/voxel_dda.spv",
-            "voxel_dda"
-        );
-        init_voxel_dda_pipeline(voxel_dda_module);
     }
 
     {
@@ -281,36 +255,6 @@ void Renderer3D::init_line_pipeline(detail::helpers::ShaderModuleWrapper const& 
 
 }
 
-auto Renderer3D::init_voxel_dda_pipeline(detail::helpers::ShaderModuleWrapper const& shader) 
--> void{
-    m_voxel_dda_pipeline = make_shader_pipeline<
-        Vertex2D, // vertex type 
-        PushConstants::Transform2D // push constant type
-    > (
-        PipelineCreateInfo {
-            .pipeline_name           = "voxel_dda",
-            .shader_module_name      = shader.module_name,
-            .shader_module           = shader.module,
-            .device                  = m_gpuContext.device,
-            .vertex_fn_name          = "vertMain",
-            .frag_fn_name            = "fragMain",
-            .enabled_dynamic_states  = vk_enabledDynamicState,
-            .descriptor_set_layout   = m_gpuContext.descriptorSetLayout,
-            .poly_mode               = vk::PolygonMode::eFill,
-            .cull_mode               = vk::CullModeFlagBits::eNone,
-            .color_image_format      = m_gpuContext.swapchain.imageFormat,
-            .depth_image_format      = DepthAttachment::select_depth_format(),
-
-            .depth_write             = false,
-            .depth_test              = true,
-            // Normally, this would be lessOrEqual, but we have a flipped Z.
-            .depth_compar            = vk::CompareOp::eGreaterOrEqual,
-            .blend                   = detail::helpers::alpha_blend(),
-            .depth_bias              = false,
-        }
-    );
-
-}
 auto Renderer3D::init_2d_pipeline(detail::helpers::ShaderModuleWrapper const& shader) 
 -> void{
 //    m_2d_pipeline = make_shader_pipeline<
@@ -390,9 +334,5 @@ void Renderer3D::init_sync_structures() {
 }
 
 
-void Renderer3D::init_texture() {
-    // all i need is to be able to supply texture2D's pctor with a function it can call
-    m_texture = make_texture_2d( "./textures/tim_cheese.png");
-}
 
 

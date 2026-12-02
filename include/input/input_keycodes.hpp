@@ -2,12 +2,13 @@
 #ifndef __cplusplus
 	#error "This header is intended for c++ only."
 #endif // __cplusplus
-#include "primitive_types.hpp"
-#include "bitmask_flags.hpp"
-#include "concept_helpers.hpp"
 #include <format>
 #include <type_traits>
-#include "assert_shorthands.hpp"
+
+#include "util/concepts.hpp"
+#include "core/assert_shorthands.hpp"
+#include "types/bitmask_flags.hpp"
+#include "types/primitives.hpp"
 
 enum struct KeyModBits : u32{
     eNONE        = 0x0000u,                           /**< no modifier is applicable. */

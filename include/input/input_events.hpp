@@ -2,7 +2,7 @@
 #include <glm/vec2.hpp>
 #include "input/input.hpp"
 #include "input/input_keycodes.hpp"
-#include "platform.hpp"
+#include "platform/platform.hpp"
 struct PlatformQuitEvent    {};
 struct MouseMoveEvent       { glm::vec2 pos, delta;};
 struct ScrollWheelMoveEvent { glm::vec2 delta; };
